@@ -2,6 +2,13 @@
 
 A passcode-protected scientific calculator written in C# on ASP.NET Core (.NET 10): a Blazor WebAssembly screen, a Web API for calculations and history, Razor Pages for unlocking, and SQLite for storage.
 
+## Hosting
+The application is hosted on Microsoft Azure App Service.
+
+Live link: https://calculator-msindh-a2b4arb6dchnd8ge.westus3-01.azurewebsites.net
+
+Passcode: **122026**
+
 ## Features
 - Passcode protection, with a one-minute lock after three wrong attempts
 - Basic and Scientific modes, following BODMAS
