@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.BlazorWebAssembly">
+  <ItemGroup>
+    <ProjectReference Include="../Calculator.Core/Calculator.Core.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly" Version="10.0.15" />
+  </ItemGroup>
+</Project>

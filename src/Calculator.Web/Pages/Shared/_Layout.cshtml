@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>@(ViewData["Title"] is string title && title != "Calculator" ? $"{title} · " : "")Calculator</title>
+    <link rel="icon" href="~/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="~/app.css" asp-append-version="true" />
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" asp-page="/Index">
+            <img src="~/favicon.svg" alt="" width="32" height="32" />
+            <span>Calculator</span>
+        </a>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <div class="account">
+                <form method="post" asp-page="/Logout">
+                    <button type="submit" class="button">Lock</button>
+                </form>
+            </div>
+        }
+    </header>
+    <main class="shell">
+        @RenderBody()
+    </main>
+</body>
+</html>

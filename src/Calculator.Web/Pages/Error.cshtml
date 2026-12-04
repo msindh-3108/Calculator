@@ -1,0 +1,10 @@
+@page
+@model ErrorModel
+@{ ViewData["Title"] = Model.Heading; }
+
+<section class="card message">
+    <p class="message-code">@Model.Code</p>
+    <h1>@Model.Heading</h1>
+    <p class="muted">@Model.Detail</p>
+    <a class="button button-primary" asp-page="/Index">Return to calculator</a>
+</section>

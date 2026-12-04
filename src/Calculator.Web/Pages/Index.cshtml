@@ -1,0 +1,14 @@
+@page
+@{ ViewData["Title"] = "Calculator"; }
+
+@section Head {
+    <link rel="stylesheet" href="~/calculator.css" asp-append-version="true" />
+}
+
+<noscript><p class="alert alert-error">The calculator needs a browser with scripting turned on.</p></noscript>
+
+@* The Blazor client (C#) draws the calculator here. *@
+<div id="calculator-app"><p class="muted">Loading the calculator…</p></div>
+
+@* Microsoft's loader for Blazor WebAssembly. *@
+<script src="~/_framework/blazor.webassembly.js"></script>

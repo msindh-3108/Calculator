@@ -1,0 +1,43 @@
+@page
+@model LoginModel
+@{ ViewData["Title"] = "Enter passcode"; }
+
+@section Head {
+    @if (Model.LockedSeconds > 0)
+    {
+        @* Reloads once when the lock ends, which enables the form again. *@
+        <meta http-equiv="refresh" content="@Model.LockedSeconds" />
+    }
+}
+
+<div class="auth card">
+    <partial name="_AuthAside" />
+    <section class="auth-form" aria-labelledby="title">
+        <h1 id="title">Enter passcode</h1>
+        <p class="muted">The calculator is locked.</p>
+
+        @{ var locked = Model.LockedSeconds > 0; }
+        @if (locked)
+        {
+            <p class="alert alert-error" role="alert">
+                Too many wrong attempts. Try again in 1 minute.
+            </p>
+        }
+
+        <form method="post" novalidate>
+            @if (!ViewData.ModelState.IsValid)
+            {
+                <div asp-validation-summary="All" class="alert alert-error" role="alert"></div>
+            }
+            <input type="hidden" name="returnUrl" value="@Model.ReturnUrl" />
+
+            <fieldset class="plain" disabled="@locked">
+            <div class="field">
+                <label asp-for="Passcode">Passcode</label>
+                <input asp-for="Passcode" type="password" autocomplete="current-password" autofocus required />
+            </div>
+            <button type="submit" class="button button-primary button-block">Unlock</button>
+            </fieldset>
+        </form>
+    </section>
+</div>

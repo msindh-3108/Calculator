@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Calculator.Client/Calculator.Client.csproj" />
+    <Project Path="src/Calculator.Core/Calculator.Core.csproj" />
+    <Project Path="src/Calculator.Web/Calculator.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Calculator.Client.Tests/Calculator.Client.Tests.csproj" />
+    <Project Path="tests/Calculator.IntegrationTests/Calculator.IntegrationTests.csproj" />
+    <Project Path="tests/Calculator.Tests/Calculator.Tests.csproj" />
+  </Folder>
+</Solution>

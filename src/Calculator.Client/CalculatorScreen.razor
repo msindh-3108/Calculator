@@ -1,0 +1,83 @@
+<div class="calculator-page @(scientific ? "" : "is-basic")" aria-busy="@(loading || busy ? "true" : "false")">
+    <section class="card calculator" aria-labelledby="calculator-title">
+        <div class="card-heading">
+            <h1 id="calculator-title" class="calculator-title">Calculator</h1>
+            <div class="mode-switch" role="group" aria-label="Calculator mode">
+                <button type="button" data-mode="basic" aria-pressed="@(scientific ? "false" : "true")" @onclick="() => SetModeAsync(false)">Basic</button>
+                <button type="button" data-mode="scientific" aria-pressed="@(scientific ? "true" : "false")" @onclick="() => SetModeAsync(true)">Scientific</button>
+            </div>
+        </div>
+
+        @* Typing on the keyboard works while the screen has focus. *@
+        <output class="readout" tabindex="0" aria-live="polite" @ref="readout" @onkeydown="OnKeyAsync">
+            <span class="readout-expression">@(pad.Done ? pad.Previous : "")</span>
+            <span class="readout-value @SizeClass">@pad.Display</span>
+        </output>
+
+        @if (error is not null)
+        {
+            <p class="alert alert-error" role="alert">@error</p>
+        }
+
+        <div class="keypad" role="group" aria-label="Keypad">
+            <div class="keys-scientific">
+                <button type="button" class="key key-function" data-action="angle" aria-label="Angle unit" @onclick="ToggleAngleAsync">@(angle == AngleUnit.Degrees ? "DEG" : "RAD")</button>
+                @foreach (var key in ScientificKeys)
+                {
+                    <button type="button" class="key key-function" aria-label="@key.Name" @onclick="() => PressAsync(() => pad.Insert(key.Insert))">@key.Label</button>
+                }
+            </div>
+
+            <div class="keys-basic">
+                <div class="keys-main">
+                    <button type="button" class="key key-function" aria-label="Clear" @onclick="() => PressAsync(pad.Clear)">C</button>
+                    <button type="button" class="key key-function" aria-label="Delete" @onclick="() => PressAsync(pad.Backspace)">⌫</button>
+                    <button type="button" class="key key-function" aria-label="Change sign" @onclick="() => PressAsync(pad.Negate)">±</button>
+                    @foreach (var digit in "789456123")
+                    {
+                        <button type="button" class="key" aria-label="@digit.ToString()" @onclick="() => PressAsync(() => pad.Digit(digit))">@digit</button>
+                    }
+                    <button type="button" class="key key-zero" aria-label="0" @onclick="() => PressAsync(() => pad.Digit('0'))">0</button>
+                    <button type="button" class="key" aria-label="Decimal point" @onclick="() => PressAsync(() => pad.Digit('.'))">.</button>
+                </div>
+                <div class="keys-side">
+                    @foreach (var key in OperatorKeys)
+                    {
+                        <button type="button" class="key key-operator" aria-label="@key.Name" @onclick="() => PressAsync(() => pad.Insert(key.Insert))">@key.Label</button>
+                    }
+                    <button type="button" class="key key-equals" aria-label="Equals" @onclick="EqualsAsync">=</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card history" aria-labelledby="history-title">
+        <div class="card-heading">
+            <h2 id="history-title">History</h2>
+            @if (history.Count > 0)
+            {
+                <button type="button" class="link link-danger" id="clear-history" @onclick="ClearHistoryAsync">@(confirmingClear ? "Confirm clear" : "Clear history")</button>
+            }
+        </div>
+        <p class="muted">The last @CalculatorLimits.HistorySize calculations.</p>
+        @if (history.Count == 0)
+        {
+            <p class="empty">No calculations yet.</p>
+        }
+        <ol class="history-list">
+            @foreach (var entry in history)
+            {
+                <li>
+                    <div class="history-text">
+                        <span class="history-expression">@entry.Expression</span>
+                        <strong class="history-result">= @entry.Result</strong>
+                    </div>
+                    <div class="history-meta">
+                        <time datetime="@entry.CreatedUtc.ToString("O")">@entry.CreatedUtc.ToLocalTime().ToString("g")</time>
+                        <button type="button" class="link" @onclick="() => PressAsync(() => pad.UseResult(entry.Result))">Use result</button>
+                    </div>
+                </li>
+            }
+        </ol>
+    </section>
+</div>
